@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UK Resume & Cover Letter Generator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>UK Resume &amp; Cover Letter Generator</h1>
+        <p class="subtitle">
+          Tailored to the role. Tuned for the company. Built for the round-two
+          shortlist.
+        </p>
+      </header>
+
+      <form id="generator-form" class="card" autocomplete="off">
+        <div class="grid">
+          <label class="field">
+            <span>Company name</span>
+            <input
+              type="text"
+              name="companyName"
+              required
+              placeholder="e.g. Monzo, Deloitte, NHS Digital"
+            />
+          </label>
+
+          <label class="field">
+            <span>Job role</span>
+            <input
+              type="text"
+              name="jobRole"
+              required
+              placeholder="e.g. Senior Product Manager"
+            />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Job description</span>
+          <textarea
+            name="jobDescription"
+            required
+            rows="8"
+            placeholder="Paste the full job description, including responsibilities and requirements."
+          ></textarea>
+        </label>
+
+        <label class="field">
+          <span>Current CV (PDF, DOCX or TXT)</span>
+          <input
+            type="file"
+            name="resume"
+            accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Additional cover letter insights <em>(optional)</em></span>
+          <textarea
+            name="coverLetterInsights"
+            rows="5"
+            placeholder="Anything you want the cover letter to lean into — a personal connection to the company, why this role specifically, a recent product or news item that resonated, gaps to address."
+          ></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn">
+            Generate tailored CV &amp; cover letter
+          </button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <section class="outputs">
+        <article class="card output-card">
+          <header class="output-header">
+            <h2>Tailored CV</h2>
+            <button type="button" class="copy-btn" data-target="resume-output">
+              Copy
+            </button>
+          </header>
+          <textarea
+            id="resume-output"
+            rows="22"
+            readonly
+            placeholder="Your tailored CV will appear here."
+          ></textarea>
+        </article>
+
+        <article class="card output-card">
+          <header class="output-header">
+            <h2>Cover letter</h2>
+            <button
+              type="button"
+              class="copy-btn"
+              data-target="cover-letter-output"
+            >
+              Copy
+            </button>
+          </header>
+          <textarea
+            id="cover-letter-output"
+            rows="22"
+            readonly
+            placeholder="Your story-driven cover letter will appear here."
+          ></textarea>
+        </article>
+      </section>
+
+      <footer class="footnote">
+        Powered by Claude Opus 4.7. Outputs use UK English. Always proofread
+        before you send.
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
