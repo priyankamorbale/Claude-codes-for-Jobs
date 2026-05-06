@@ -22,11 +22,12 @@ npm start                  # serves http://localhost:3000
 - Additional cover letter insights (optional)
 
 ### Outputs
-Two side-by-side textboxes:
-- **Tailored CV** — UK conventions, ATS-friendly keyword integration, achievement-led bullets
-- **Cover letter** — story-driven (~350-450 words), tone matched to the company, no clichés
+Three textboxes:
+- **Tailored Resume (markdown)** — natural keyword integration, XYZ-formula impact bullets ("Accomplished X as measured by Y, by doing Z"), most-relevant achievements reordered to the top of each role, strict truth (nothing fabricated).
+- **Cover Letter** — four-paragraph story arc: Hook → Substance → Substance → Bridge, plus a confident close that names a specific JD goal. Warm, conversational, no archaic clichés.
+- **Recruiter's Note** — short explanation of the top 3 strategic changes the model made to align the candidate's profile with the JD.
 
-The system prompt is cached (5-minute TTL) so repeat generations against the same model run cheaper. Resumes are parsed in memory and never written to disk.
+The system prompt is cached (5-minute TTL) so repeat generations run cheaper. Resumes are parsed in memory and never written to disk.
 
 
 ## Skills

@@ -3,6 +3,7 @@ const submitBtn = document.getElementById("submit-btn");
 const statusEl = document.getElementById("status");
 const resumeOutput = document.getElementById("resume-output");
 const coverLetterOutput = document.getElementById("cover-letter-output");
+const recruiterNoteOutput = document.getElementById("recruiter-note-output");
 
 function setStatus(text, type = "") {
   statusEl.className = `status ${type}`;
@@ -24,6 +25,7 @@ form.addEventListener("submit", async (event) => {
 
   resumeOutput.value = "";
   coverLetterOutput.value = "";
+  recruiterNoteOutput.value = "";
   setStatus("");
   setLoading(true);
 
@@ -42,6 +44,7 @@ form.addEventListener("submit", async (event) => {
 
     resumeOutput.value = data.tailored_resume || "";
     coverLetterOutput.value = data.cover_letter || "";
+    recruiterNoteOutput.value = data.recruiter_note || "";
     setStatus("Done. Review, edit and tailor further before sending.", "success");
   } catch (err) {
     setStatus(err.message || "Something went wrong.", "error");
