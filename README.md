@@ -2,6 +2,34 @@
 
 AI-powered job application assistant that automatically fills out job applications on LinkedIn Easy Apply, Greenhouse, Ashby, Lever, Rippling, and Workday using browser automation.
 
+## UK Resume & Cover Letter Generator (web app)
+
+A dynamic web app, also in this repository, that generates a UK-tailored CV and a story-driven cover letter from a job description, your current CV, and optional cover-letter insights. Built with Node.js + Express on the backend and vanilla HTML/CSS/JS on the frontend, powered by Claude Opus 4.7 with adaptive thinking.
+
+### Run locally
+
+```bash
+npm install
+cp .env.example .env       # then add your ANTHROPIC_API_KEY
+npm start                  # serves http://localhost:3000
+```
+
+### Inputs
+- Company name
+- Job role
+- Job description
+- Current CV (PDF, DOCX, or TXT — parsed server-side)
+- Additional cover letter insights (optional)
+
+### Outputs
+Three textboxes:
+- **Tailored Resume (markdown)** — natural keyword integration, XYZ-formula impact bullets ("Accomplished X as measured by Y, by doing Z"), most-relevant achievements reordered to the top of each role, strict truth (nothing fabricated).
+- **Cover Letter** — four-paragraph story arc: Hook → Substance → Substance → Bridge, plus a confident close that names a specific JD goal. Warm, conversational, no archaic clichés.
+- **Recruiter's Note** — short explanation of the top 3 strategic changes the model made to align the candidate's profile with the JD.
+
+The system prompt is cached (5-minute TTL) so repeat generations run cheaper. Resumes are parsed in memory and never written to disk.
+
+
 ## Skills
 
 | Skill | Description |
